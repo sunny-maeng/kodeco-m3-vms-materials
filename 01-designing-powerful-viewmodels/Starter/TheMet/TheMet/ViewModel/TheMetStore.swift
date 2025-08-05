@@ -36,7 +36,7 @@ import Foundation
 class TheMetStore {
   var objects: [Object] = []
   private let service = TheMetService()
-  let maxIndex: Int
+  @ObservationIgnored var maxIndex: Int
   
   init(_ maxIndex: Int = 20) {
     self.maxIndex = maxIndex

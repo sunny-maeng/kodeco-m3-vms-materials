@@ -33,7 +33,8 @@
 import SwiftUI
 
 struct ContentView: View {
-  @State var store = TheMetStore()
+//  @State var store = TheMetStore()
+  var store: TheMetStore
   @State private var query = "rhino"
   @State private var showQueryField = false
   @State private var fetchObjectsTask: Task<Void, Error>?
@@ -41,10 +42,15 @@ struct ContentView: View {
   var body: some View {
     NavigationStack {
       VStack {
-        Text("You searched for '\(query)'")
+        Text("You searched for \(store.maxIndex) '\(query)' objects")
           .padding(5)
           .background(Color.metForeground)
           .cornerRadius(10)
+
+        Button(/*@START_MENU_TOKEN@*/"Button"/*@END_MENU_TOKEN@*/) {
+          store.maxIndex = 2 // 변경되어도 maxIndex 선언이 @ObservationIgnored로 되어있어 바인딩되지않음
+        }
+        
         List(store.objects) { object in
           if !object.isPublicDomain,
             let url = URL(string: object.objectURL) {
@@ -106,5 +112,5 @@ struct ContentView: View {
 }
 
 #Preview {
-  ContentView()
+  ContentView(store: TheMetStore())
 }

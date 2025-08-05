@@ -34,9 +34,11 @@ import SwiftUI
 
 @main
 struct TheMetApp: App {
+  @State var stroe = TheMetStore(10)
+  
   var body: some Scene {
     WindowGroup {
-      ContentView()
+      ContentView(store: stroe)
     }
   }
 }
