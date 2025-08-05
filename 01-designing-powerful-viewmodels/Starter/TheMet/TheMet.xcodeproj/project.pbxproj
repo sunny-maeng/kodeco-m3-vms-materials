@@ -20,6 +20,7 @@
 		CDDCFFC52939C8290022CE9A /* ColorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDCFFC42939C8290022CE9A /* ColorExtension.swift */; };
 		CDDCFFC72939C83B0022CE9A /* ObjectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDCFFC62939C83B0022CE9A /* ObjectView.swift */; };
 		CDDCFFC92939C8500022CE9A /* SafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDCFFC82939C8500022CE9A /* SafariView.swift */; };
+		FAA7198A2E41C7F5002AB696 /* TheMetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA719882E41C7F5002AB696 /* TheMetStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +39,7 @@
 		CDDCFFC42939C8290022CE9A /* ColorExtension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorExtension.swift; sourceTree = "<group>"; };
 		CDDCFFC62939C83B0022CE9A /* ObjectView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ObjectView.swift; sourceTree = "<group>"; };
 		CDDCFFC82939C8500022CE9A /* SafariView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SafariView.swift; sourceTree = "<group>"; };
+		FAA719882E41C7F5002AB696 /* TheMetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheMetStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,6 +78,7 @@
 				CDC76C252BF2404200268C4F /* Model */,
 				CDC76C242BF2402700268C4F /* Views */,
 				CDC76C272BF2407700268C4F /* Network */,
+				FAA719892E41C7F5002AB696 /* ViewModel */,
 				CDC76C262BF2406000268C4F /* Support */,
 				18D775C622AD944400AE281E /* Assets.xcassets */,
 				18D775DA22AD963800AE281E /* LaunchScreen.storyboard */,
@@ -128,6 +131,14 @@
 				CD1488F4296CD01F00332CAE /* TheMetService.swift */,
 			);
 			path = Network;
+			sourceTree = "<group>";
+		};
+		FAA719892E41C7F5002AB696 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				FAA719882E41C7F5002AB696 /* TheMetStore.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -229,6 +240,7 @@
 				CD1488F12961427B00332CAE /* URLComponentsExtension.swift in Sources */,
 				CDC76C292BF241A900268C4F /* WebIndicatorView.swift in Sources */,
 				18D775C522AD944300AE281E /* ContentView.swift in Sources */,
+				FAA7198A2E41C7F5002AB696 /* TheMetStore.swift in Sources */,
 				CDDCFFC32939C7A90022CE9A /* Object.swift in Sources */,
 				1839F4B025190F2A00BB00F1 /* TheMetApp.swift in Sources */,
 				CD1488F5296CD01F00332CAE /* TheMetService.swift in Sources */,

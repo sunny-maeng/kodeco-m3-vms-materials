@@ -33,26 +33,10 @@
 import SwiftUI
 
 struct ContentView: View {
-  @State var objects: [Object] = []
-  private let service = TheMetService()
-  let maxIndex = 20
-
+  @State var store = TheMetStore()
   @State private var query = "rhino"
   @State private var showQueryField = false
   @State private var fetchObjectsTask: Task<Void, Error>?
-
-  func fetchObjects(for queryTerm: String) async throws {
-    if let objectIDs = try await service.getObjectIDs(from: queryTerm) {
-      for (index, objectID) in objectIDs.objectIDs.enumerated()
-      where index < maxIndex {
-        if let object = try await service.getObject(from: objectID) {
-          await MainActor.run {
-            objects.append(object)
-          }
-        }
-      }
-    }
-  }
 
   var body: some View {
     NavigationStack {
@@ -61,7 +45,7 @@ struct ContentView: View {
           .padding(5)
           .background(Color.metForeground)
           .cornerRadius(10)
-        List(objects) { object in
+        List(store.objects) { object in
           if !object.isPublicDomain,
             let url = URL(string: object.objectURL) {
             NavigationLink(value: url) {
@@ -97,8 +81,8 @@ struct ContentView: View {
               fetchObjectsTask?.cancel()
               fetchObjectsTask = Task {
                 do {
-                  objects = []
-                  try await fetchObjects(for: query)
+                  store.objects = []
+                  try await store.fetchObjects(for: query)
                 } catch {}
               }
             }
@@ -110,12 +94,12 @@ struct ContentView: View {
         }
       }
       .overlay {
-        if objects.isEmpty { ProgressView() }
+        if store.objects.isEmpty { ProgressView() }
       }
     }
     .task {
       do {
-        try await fetchObjects(for: query)
+        try await store.fetchObjects(for: query)
       } catch {}
     }
   }
